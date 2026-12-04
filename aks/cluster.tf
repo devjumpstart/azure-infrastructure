@@ -1,8 +1,8 @@
 resource "azurerm_kubernetes_cluster" "main" {
-  name                = "terraform-aks-cluster"
+  name                = var.cluster_name
   location            = azurerm_resource_group.aks.location
   resource_group_name = azurerm_resource_group.aks.name
-  dns_prefix          = "terraform-aks"
+  dns_prefix          = var.dns_prefix
   #make sure to lockdown the version of kubernetes to avoid unexpected changes
   kubernetes_version  = data.azurerm_kubernetes_service_versions.current.default_version
   oidc_issuer_enabled = true

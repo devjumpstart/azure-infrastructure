@@ -2,7 +2,7 @@
 
 resource "azurerm_postgresql_flexible_server" "n8n_db" {
 
-  name                = "psql-n8n-aks"
+  name                = var.postgres_server_name
   resource_group_name = azurerm_resource_group.aks.name
   location            = azurerm_resource_group.aks.location
   # zone                = "2"

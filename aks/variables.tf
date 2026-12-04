@@ -31,3 +31,29 @@ variable "n8n_encryption_key" {
   sensitive   = true
   description = "Encryption key for n8n"
 }
+
+variable "resource_group_name" {
+  type    = string
+  default = "terraform-rg-aks"
+}
+
+variable "cluster_name" {
+  type    = string
+  default = "terraform-aks-cluster"
+}
+
+variable "dns_prefix" {
+  type    = string
+  default = "terraform-aks"
+}
+
+variable "postgres_server_name" {
+  type        = string
+  description = "Globally unique PostgreSQL server name"
+}
+
+variable "key_vault_name" {
+  type        = string
+  description = "Globally unique Azure Key Vault name"
+}
+

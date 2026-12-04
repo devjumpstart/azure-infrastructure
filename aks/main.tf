@@ -1,4 +1,4 @@
 resource "azurerm_resource_group" "aks" {
-  name     = "terraform-rg-aks"
+  name     = var.resource_group_name
   location = var.location
 }
