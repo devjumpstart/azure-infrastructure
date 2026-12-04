@@ -17,7 +17,7 @@ variable "size" {
 
 variable "postgres_admin_password" {
   type        = string
-  sensitive = true
+  sensitive   = true
   description = "Password for the PostgreSQL admin user"
 }
 
@@ -28,6 +28,6 @@ variable "postgres_admin_username" {
 
 variable "n8n_encryption_key" {
   type        = string
-  sensitive = true
+  sensitive   = true
   description = "Encryption key for n8n"
 }
