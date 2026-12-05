@@ -1,0 +1,15 @@
+version: 2
+
+updates:
+  - package-ecosystem: "terraform"
+    directories:
+      - "/aks"
+      - "/modules-practice"
+      - "/vm-launch"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
