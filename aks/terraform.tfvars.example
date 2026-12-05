@@ -1,0 +1,6 @@
+subscription_id         = "<your-subscription-id>"
+postgres_server_name    = "<globally-unique-postgres-name>"
+key_vault_name          = "<globally-unique-vault-name>"
+postgres_admin_username = "<database-admin-username>"
+postgres_admin_password = "<database-admin-password>"
+n8n_encryption_key      = "<your-encryption-key>"
