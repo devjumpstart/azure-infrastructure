@@ -6,6 +6,7 @@ resource "azurerm_postgresql_flexible_server" "n8n_db" {
   resource_group_name = azurerm_resource_group.aks.name
   location            = azurerm_resource_group.aks.location
   # zone                = "2"
+  tags = var.tags
 
   administrator_login    = var.postgres_admin_username
   administrator_password = var.postgres_admin_password

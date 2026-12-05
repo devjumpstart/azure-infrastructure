@@ -32,4 +32,5 @@ resource "azurerm_kubernetes_cluster" "main" {
   key_vault_secrets_provider {
     secret_rotation_enabled = false
   }
+  tags = var.tags
 }

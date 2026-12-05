@@ -57,3 +57,13 @@ variable "key_vault_name" {
   description = "Globally unique Azure Key Vault name"
 }
 
+variable "tags" {
+  description = "Common tags applied to Azure resources"
+  type        = map(string)
+
+  default = {
+    Project     = "n8n"
+    Environment = "dev"
+    ManagedBy   = "Terraform"
+  }
+}
