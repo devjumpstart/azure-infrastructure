@@ -101,7 +101,7 @@ resource "azurerm_linux_virtual_machine" "main" {
 
   admin_ssh_key {
     username   = "azureuser"
-    public_key = file("~/.ssh/id_ed25519.pub")
+    public_key = var.ssh_public_key
   }
 
   os_disk {
@@ -123,5 +123,6 @@ output "public_ip" {
 }
 
 output "ssh_command" {
-  value = "ssh -i ~/.ssh/id_ed25519 azureuser@${azurerm_public_ip.main.ip_address}"
+  description = "SSH command to connect to the virtual machine"
+  value       = "ssh azureuser@${azurerm_public_ip.main.ip_address}"
 }
