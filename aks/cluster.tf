@@ -4,7 +4,7 @@ resource "azurerm_kubernetes_cluster" "main" {
   resource_group_name = azurerm_resource_group.aks.name
   dns_prefix          = var.dns_prefix
   #make sure to lockdown the version of kubernetes to avoid unexpected changes
-  kubernetes_version  = data.azurerm_kubernetes_service_versions.current.default_version
+  kubernetes_version  = var.kubernetes_version
   oidc_issuer_enabled = true
 
   default_node_pool {

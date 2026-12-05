@@ -66,4 +66,10 @@ variable "tags" {
     Environment = "dev"
     ManagedBy   = "Terraform"
   }
+
+}
+variable "kubernetes_version" {
+  description = "AKS Kubernetes version"
+  type        = string
+  default     = "1.36.5"
 }
