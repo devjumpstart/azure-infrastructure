@@ -1,0 +1,5 @@
+subscription_id         = "<your-subscription-id>"
+vnet_cidr               = "10.0.0.0/16"
+postgres_admin_password = "<database-admin-password>"
+
+# Supply the SSH public key through TF_VAR_ssh_public_key.
