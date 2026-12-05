@@ -42,7 +42,7 @@ Terraform creates `.terraform/` and local state files during use. These are excl
 - Terraform CLI compatible with the AzureRM 5.x provider.
 - Azure CLI and an Azure subscription with permission to create the resources above.
 - Available quota for `Standard_B2s` in `canadacentral`.
-- An SSH key pair. Configure the VM's admin username and public key reference in `vm.tf` to match your setup; keep the private key on your machine.
+- An SSH key pair for virtual machine authentication. Keep the private key on your local machine.
 
 ## Getting started
 
@@ -74,7 +74,15 @@ cp terraform.tfvars.example terraform.tfvars
 
 Replace the placeholder in `terraform.tfvars` with your subscription ID. Terraform [automatically loads this file](https://developer.hashicorp.com/terraform/language/values/variables). Keep it out of Git. The subscription ID identifies the deployment target; authentication comes from your Azure login.
 
-Review `vm.tf` before deploying, particularly the SSH public key, admin username, and NSG source address.
+Review the VM administrator username and NSG source address before deploying. Restrict SSH access to a trusted source IP.
+
+Supply your SSH public key through the Terraform input variable:
+
+```bash
+export TF_VAR_ssh_public_key="$(cat ~/.ssh/id_ed25519.pub)"
+```
+
+Adjust the public key path if you use a different SSH key pair.
 
 ### 3. Validate and deploy
 
@@ -118,19 +126,19 @@ Review and confirm deletion when the lab is complete. This removes resources man
 
 Ignore rules do not remove files already staged or tracked. Review `git status` and the staged diff before committing.
 
-## Learning goals
+## Engineering Objectives
 
-- Define Azure compute and networking resources declaratively.
-- Understand dependencies between VNets, subnets, NICs, public IPs, and VMs.
-- Separate environment-specific inputs from infrastructure code.
-- Practice the Terraform initialization, validation, planning, deployment, and cleanup lifecycle.
-- Use outputs to make deployed infrastructure easier to access.
-- Maintain a reproducible repository without committing local state or credentials.
+- Provision Azure compute and networking resources declaratively.
+- Establish resource dependencies across VNets, subnets, NICs, public IPs, and virtual machines.
+- Separate environment-specific configuration from infrastructure code.
+- Implement a repeatable infrastructure provisioning and teardown workflow.
+- Expose infrastructure outputs to simplify operational access.
+- Maintain reproducible infrastructure with secure state and dependency management.
 
 ## Future improvements
 
-- Configure an Azure Storage remote state backend with access controls and state locking; manage backend infrastructure separately from the VM lifecycle.
-- Parameterize the NSG source IP and restrict SSH to a trusted address.
-- Expand variables for naming, region, VM size, and SSH configuration.
-- Add consistent resource tags, reusable modules, and CI checks for formatting and validation.
-- Explore Azure Bastion or private connectivity to reduce public SSH exposure.
+- Implement Azure Storage remote state with access controls and state locking.
+- Parameterize NSG source addresses to restrict SSH access.
+- Expand configurable resource naming, region, and VM sizing.
+- Introduce consistent resource tagging and reusable Terraform modules.
+- Evaluate Azure Bastion and private connectivity to reduce public SSH exposure.

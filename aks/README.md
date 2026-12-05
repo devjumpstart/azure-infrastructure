@@ -29,3 +29,86 @@ flowchart TD
     TF --> RBAC[Azure RBAC / Managed Identity]
 
     AKS --> POD
+
+```
+
+## Prerequisites
+
+- Terraform and Azure CLI
+- An Azure subscription with appropriate permissions
+- kubectl
+- Traefik Ingress Controller
+- cert-manager
+- A configured DNS domain
+
+## Infrastructure Deployment
+
+From the `aks/` directory:
+
+```bash
+az login
+terraform init
+terraform fmt -check
+terraform validate
+terraform plan
+terraform apply
+```
+
+Supply the required Terraform variables through a local
+`terraform.tfvars` file. Never commit credentials or
+sensitive variable values.
+
+## Kubernetes Deployment
+
+Before deploying the manifests, update the following
+configuration values for your Azure environment:
+
+| Manifest | Required configuration |
+| --- | --- |
+| n8n-secret.yaml | Managed identity client ID, tenant ID and Key Vault name |
+| n8n-configmap.yaml | PostgreSQL hostname and database name |
+| n8n-ingress.yaml | Application domain |
+| cert-manager/cluster-issuer.yaml | ACME email address |
+
+Retrieve the available infrastructure values using:
+
+```bash
+terraform output
+az account show --query tenantId -o tsv
+```
+
+With Traefik and cert-manager installed, and the correct
+Kubernetes context selected, deploy the resources:
+
+```bash
+kubectl apply -f kubernetes-manifests/cert-manager/cluster-issuer.yaml
+kubectl apply -k kubernetes-manifests
+```
+
+## Security Considerations
+
+- Azure Key Vault provides centralized secrets management.
+- Managed identity eliminates hardcoded Azure authentication credentials.
+- Kubernetes containers run as non-root with restricted capabilities.
+- PostgreSQL connections use TLS.
+- Terraform lifecycle protection prevents accidental database destruction.
+
+## Production Considerations
+
+The current configuration is intended for development and
+demonstration purposes. Production deployments should consider:
+
+- Private PostgreSQL connectivity and restricted firewall rules.
+- Dedicated database application credentials.
+- Multiple Kubernetes worker nodes.
+- Automated secret rotation.
+- Secure remote Terraform state.
+- Key Vault purge protection.
+- Secure cookies for HTTPS access.
+- Monitoring, alerting and disaster recovery.
+
+## Validation
+
+Terraform formatting and configuration validation are
+automated through GitHub Actions. End-to-end deployment
+and application connectivity require separate runtime validation.
