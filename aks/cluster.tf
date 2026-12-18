@@ -18,6 +18,9 @@ resource "azurerm_kubernetes_cluster" "main" {
     }
   }
 
+  node_provisioning_profile {
+    mode = "Manual"
+  }
   identity {
     type = "SystemAssigned"
   }
